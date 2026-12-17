@@ -164,25 +164,60 @@ function openPack() {
 }
 
 // ============================================
-// SISTEMA DE TOMMY (Lobito Gris)
+// SISTEMA DE TOMMY (Lobito Gris) — ESCENAS SVG
 // ============================================
 const TOMMY_CARDS = {
-    comun:      { name: "Praderas Nuevas", sceneClass: "scene-pradera", icon: "🌱" },
-    raro:       { name: "Siesta de Bayas", sceneClass: "scene-pradera", icon: "🫐" },
-    epico:      { name: "La Mochila",      sceneClass: "scene-pradera", icon: "🎒" },
-    legendario: { name: "Tommy",           sceneClass: "scene-pradera", icon: "🏷️" },
-    prisma:     { name: "Reflejo Curioso", sceneClass: "scene-pradera", icon: "💎" },
-    mitico:     { name: "Aurora de los Tres", sceneClass: "scene-aurora", icon: "🌌" },
-    celestial:  { name: "La Victoria",     sceneClass: "scene-race", icon: "🏆" }
+    comun:      { name: "Praderas Nuevas" },
+    raro:       { name: "Siesta de Bayas" },
+    epico:      { name: "La Mochila" },
+    legendario: { name: "Tommy" },
+    prisma:     { name: "Reflejo Curioso" },
+    mitico:     { name: "Aurora de los Tres" },
+    celestial:  { name: "La Victoria" }
 };
 
-function getWolfSVG(color = '#a0a0a0') {
-    return `<svg viewBox="0 0 100 100" style="width:100%;height:100%;">
-        <polygon points="32,46 40,22 50,46" fill="${color}" stroke="#1a1a2e" stroke-width="4"/>
-        <polygon points="50,46 60,22 68,46" fill="${color}" stroke="#1a1a2e" stroke-width="4"/>
-        <rect x="26" y="42" width="48" height="44" rx="14" fill="${color}" stroke="#1a1a2e" stroke-width="5"/>
-        <circle cx="62" cy="62" r="4" fill="#1a1a2e"/>
-    </svg>`;
+// Lobito-caja paramétrico. cx,cy = centro del cuerpo; s = escala.
+// El lobo se dibuja en coords locales (cuerpo centrado en x=0, top y=-22).
+function createWolfSVG({ color = '#ffffff', cx = 50, cy = 55, s = 1, expression = 'normal', accessories = [] } = {}) {
+    const stroke = '#1a1a2e';
+    const ears = `
+        <polygon points="-14,-22 -8,-44 -2,-22" fill="${color}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="2,-22 8,-44 14,-22" fill="${color}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>`;
+    const body = `<rect x="-24" y="-22" width="48" height="44" rx="14" fill="${color}" stroke="${stroke}" stroke-width="4"/>`;
+
+    let face = '';
+    if (expression === 'sleeping') {
+        face = `<path d="M -2 -2 q 4 -3 8 0" stroke="${stroke}" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <text x="14" y="-14" font-size="8" fill="${stroke}">z</text>`;
+    } else if (expression === 'happy') {
+        face = `<circle cx="8" cy="-2" r="4" fill="${stroke}"/>
+                <path d="M 2 10 q 6 6 12 0" stroke="${stroke}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+    } else if (expression === 'surprised') {
+        face = `<circle cx="8" cy="-2" r="5" fill="${stroke}"/><circle cx="9.5" cy="-3.5" r="1.5" fill="#fff"/>
+                <ellipse cx="8" cy="12" rx="3" ry="4" fill="${stroke}"/>`;
+    } else if (expression === 'shocked') {
+        face = `<circle cx="2" cy="-2" r="5" fill="${stroke}"/><circle cx="14" cy="-2" r="5" fill="${stroke}"/>
+                <circle cx="3" cy="-3.5" r="1.5" fill="#fff"/><circle cx="15" cy="-3.5" r="1.5" fill="#fff"/>
+                <ellipse cx="8" cy="14" rx="5" ry="7" fill="${stroke}"/>`;
+    } else if (expression === 'biting') {
+        face = `<circle cx="8" cy="-2" r="4" fill="${stroke}"/>
+                <ellipse cx="8" cy="13" rx="7" ry="5" fill="${stroke}"/>`;
+    } else {
+        face = `<circle cx="8" cy="-2" r="4" fill="${stroke}"/>`;
+    }
+
+    let acc = '';
+    if (accessories.includes('collar')) {
+        acc = `<rect x="-16" y="16" width="32" height="6" rx="2" fill="#4488ff" stroke="${stroke}" stroke-width="1.5"/>
+               <rect x="-6" y="20" width="14" height="9" rx="1.5" fill="#ffcc00" stroke="${stroke}" stroke-width="1"/>
+               <text x="1" y="27" font-size="5" fill="${stroke}" text-anchor="middle" font-weight="bold">Tommy</text>`;
+    }
+    let pack = '';
+    if (accessories.includes('backpack')) {
+        pack = `<rect x="14" y="-14" width="22" height="34" rx="4" fill="#8b4513" stroke="${stroke}" stroke-width="3"/>
+                <rect x="20" y="-20" width="12" height="10" rx="3" fill="#654321" stroke="${stroke}" stroke-width="2"/>`;
+    }
+    return `<g transform="translate(${cx},${cy}) scale(${s})">${pack}${ears}${body}${face}${acc}</g>`;
 }
 
 function getPawSVG() {
@@ -196,23 +231,117 @@ function getPawSVG() {
     </svg>`;
 }
 
+// Helper: cielo + suelo
+const skyGround = (sky, ground) =>
+    `<rect width="100" height="100" fill="${sky}"/><rect y="70" width="100" height="30" fill="${ground}"/>`;
+
+// ---- ESCENAS ----
+function sceneComun() {
+    return `<svg viewBox="0 0 100 100" style="width:100%;height:100%;">
+        ${skyGround('#87CEEB', '#90EE90')}
+        <circle cx="18" cy="18" r="8" fill="#FFD700"/>
+        <circle cx="32" cy="14" r="5" fill="#fff" opacity=".85"/>
+        <circle cx="40" cy="16" r="6" fill="#fff" opacity=".85"/>
+        <circle cx="15" cy="78" r="2.5" fill="#FF69B4"/>
+        <circle cx="85" cy="82" r="2.5" fill="#FFD700"/>
+        <circle cx="50" cy="86" r="2" fill="#FF6347"/>
+        ${createWolfSVG({ color: '#a0a0a0', cx: 50, cy: 60, s: 1, expression: 'surprised' })}
+    </svg>`;
+}
+
+function sceneRaro() {
+    return `<svg viewBox="0 0 100 100" style="width:100%;height:100%;">
+        ${skyGround('#87CEEB', '#90EE90')}
+        <ellipse cx="16" cy="64" rx="14" ry="12" fill="#228B22" stroke="#1a1a2e" stroke-width="2"/>
+        <circle cx="11" cy="60" r="2" fill="#FF0000"/><circle cx="18" cy="58" r="2" fill="#FF0000"/>
+        <circle cx="22" cy="64" r="2" fill="#FF0000"/><circle cx="14" cy="66" r="2" fill="#FF0000"/>
+        ${createWolfSVG({ color: '#a0a0a0', cx: 58, cy: 64, s: 0.95, expression: 'sleeping' })}
+    </svg>`;
+}
+
+function sceneEpico() {
+    const others = [
+        { c: '#ffffff', x: 62 }, { c: '#f4d03f', x: 68 }, { c: '#8b4513', x: 74 },
+        { c: '#e8a87c', x: 80 }, { c: '#a0a0a0', x: 86 }
+    ];
+    const ears = others.map(o =>
+        `<polygon points="${o.x - 3},44 ${o.x},34 ${o.x + 3},44" fill="${o.c}" stroke="#1a1a2e" stroke-width="1.5"/>`
+    ).join('');
+    return `<svg viewBox="0 0 100 100" style="width:100%;height:100%;">
+        ${skyGround('#87CEEB', '#90EE90')}
+        ${ears}
+        ${createWolfSVG({ color: '#a0a0a0', cx: 45, cy: 62, s: 1, expression: 'normal', accessories: ['backpack'] })}
+    </svg>`;
+}
+
+function sceneLegendario() {
+    return `<svg viewBox="0 0 100 100" style="width:100%;height:100%;">
+        ${skyGround('#87CEEB', '#90EE90')}
+        <circle cx="18" cy="18" r="8" fill="#FFD700"/>
+        ${createWolfSVG({ color: '#a0a0a0', cx: 50, cy: 55, s: 1.2, expression: 'happy', accessories: ['collar'] })}
+    </svg>`;
+}
+
+function scenePrisma() {
+    return `<svg viewBox="0 0 100 100" style="width:100%;height:100%;">
+        ${skyGround('#87CEEB', '#90EE90')}
+        <polygon points="62,28 74,50 50,50" fill="#E0FFFF" stroke="#4488ff" stroke-width="2" opacity=".85">
+            <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
+        </polygon>
+        <line x1="66" y1="40" x2="88" y2="26" stroke="#FF69B4" stroke-width="2" opacity=".7"/>
+        <line x1="66" y1="40" x2="90" y2="36" stroke="#FFD700" stroke-width="2" opacity=".7"/>
+        <line x1="66" y1="40" x2="90" y2="46" stroke="#00FF00" stroke-width="2" opacity=".7"/>
+        ${createWolfSVG({ color: '#a0a0a0', cx: 32, cy: 62, s: 1, expression: 'surprised' })}
+    </svg>`;
+}
+
+function sceneMitico() {
+    const stars = [[15,18],[28,12],[40,22],[72,16],[85,24],[60,10]]
+        .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1" fill="#fff"><animate attributeName="opacity" values="1;0.2;1" dur="1.6s" repeatCount="indefinite"/></circle>`).join('');
+    return `<svg viewBox="0 0 100 100" style="width:100%;height:100%;">
+        <defs>
+            <linearGradient id="aurora" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#00FF88;stop-opacity:.8"/>
+                <stop offset="50%" style="stop-color:#00CCFF;stop-opacity:.6"/>
+                <stop offset="100%" style="stop-color:#9933FF;stop-opacity:.8"/>
+            </linearGradient>
+        </defs>
+        <rect width="100" height="100" fill="#0f0c29"/>
+        <rect y="72" width="100" height="28" fill="#1a1a3e"/>
+        <rect width="100" height="55" fill="url(#aurora)" opacity=".6">
+            <animate attributeName="opacity" values="0.4;0.85;0.4" dur="3s" repeatCount="indefinite"/>
+        </rect>
+        ${stars}
+        <rect x="-12" y="56" width="30" height="40" rx="14" fill="#ffffff" stroke="#1a1a2e" stroke-width="3"/>
+        <rect x="82" y="56" width="30" height="40" rx="14" fill="#f4d03f" stroke="#1a1a2e" stroke-width="3"/>
+        ${createWolfSVG({ color: '#a0a0a0', cx: 50, cy: 62, s: 1, expression: 'normal' })}
+    </svg>`;
+}
+
+function sceneCelestial() {
+    const squares = Array.from({ length: 10 }, (_, i) =>
+        `<rect x="${i * 10}" y="58" width="10" height="6" fill="${i % 2 ? '#000' : '#fff'}"/>`).join('');
+    return `<svg viewBox="0 0 100 100" style="width:100%;height:100%;">
+        <rect width="100" height="100" fill="#87CEEB"/>
+        <rect y="64" width="100" height="36" fill="#8B4513"/>
+        ${squares}
+        ${createWolfSVG({ color: '#f4d03f', cx: 24, cy: 74, s: 1.5, expression: 'shocked' })}
+        ${createWolfSVG({ color: '#a0a0a0', cx: 68, cy: 50, s: 1.1, expression: 'biting', accessories: ['collar'] })}
+    </svg>`;
+}
+
+const TOMMY_SCENES = {
+    comun: sceneComun, raro: sceneRaro, epico: sceneEpico,
+    legendario: sceneLegendario, prisma: scenePrisma,
+    mitico: sceneMitico, celestial: sceneCelestial
+};
+
 function renderTommyCard({ rarity, holo = false, firmada = false }) {
-    const data = TOMMY_CARDS[rarity];
+    const sceneSVG = TOMMY_SCENES[rarity]();
     const displayName = (rarity === 'legendario' || rarity === 'celestial') ? 'Tommy' : 'Lobito Gris';
 
-    let scene = `<div style="font-size:40px;margin-bottom:20px;">${data.icon}</div>`;
-    if (rarity === 'mitico') {
-        scene = `<div class="aurora-lights"></div>
-                 <div style="font-size:30px;margin-right:10px;">🐺</div>
-                 <div style="font-size:25px;margin-left:10px;opacity:.7;">🐺</div>`;
-    } else if (rarity === 'celestial') {
-        scene = `<div class="finish-line"></div>
-                 <div class="tommy-winner">${getWolfSVG('#d0d0d0')}</div>
-                 <div class="rubio-shocked">😲</div>`;
-    }
-
-    return `<div class="wolf-card r-${rarity} ${holo?'is-holo':''} ${firmada?'is-signed':''}">
-        <div class="tommy-scene ${data.sceneClass}">${scene}</div>
+    return `<div class="wolf-card r-${rarity} ${holo ? 'is-holo' : ''} ${firmada ? 'is-signed' : ''}">
+        <div class="tommy-scene">${sceneSVG}</div>
         <div class="wc-namebar"></div>
         <div class="wc-rarity-tag">${RARITY[rarity].label}</div>
         <div style="position:absolute;top:18px;left:0;right:0;text-align:center;font-size:10px;font-weight:bold;color:#fff;text-shadow:1px 1px 2px #000;">${displayName}</div>
