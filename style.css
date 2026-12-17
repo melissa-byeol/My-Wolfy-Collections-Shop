@@ -66,6 +66,23 @@ body {
     font-size: 20px;
 }
 
+.hud-btn {
+    background: var(--color-dark);
+    color: var(--color-gold);
+    border: 2px solid var(--color-gold);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.hud-btn:hover {
+    background: var(--color-gold);
+    color: var(--color-dark);
+}
+
 /* ============================================
    ESCENARIO DE LA TIENDA
    ============================================ */
@@ -666,4 +683,278 @@ body {
     font-size: 12px;
     opacity: 0.7;
     margin-top: 5px;
+}
+
+/* ============================================
+   LABORATORIO DE RAREZAS
+   ============================================ */
+.lab-note {
+    font-size: 12px;
+    opacity: 0.7;
+    margin-bottom: 12px;
+}
+
+.lab-sub {
+    margin: 18px 0 10px;
+    color: var(--color-gold);
+    font-size: 14px;
+}
+
+.rarity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 14px;
+}
+
+.wolf-card {
+    position: relative;
+    aspect-ratio: 3/4;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 3px solid #9aa0a6;
+    background: #e8eaed;
+    transition: transform 0.2s;
+}
+
+.wolf-card:hover {
+    transform: translateY(-4px);
+}
+
+.wolf-card svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.wc-namebar {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    height: 9px;
+    border-radius: 5px;
+    background: #2fae5b;
+}
+
+.wc-rarity-tag {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+}
+
+/* Rarezas */
+.wolf-card.r-comun { border-color: #9aa0a6; background: #e8eaed; }
+.wolf-card.r-raro { border-color: #4a90d9; background: #d6e8f7; box-shadow: 0 0 10px rgba(74,144,217,0.5); }
+.wolf-card.r-epico { border-color: #9b59d0; background: #e6d6f5; box-shadow: 0 0 14px rgba(155,89,208,0.6); }
+.wolf-card.r-legendario {
+    border-color: #e0a526;
+    background: #f7e8c4;
+    box-shadow: 0 0 18px rgba(224,165,38,0.75);
+    animation: lg-shimmer 2.5s linear infinite;
+}
+@keyframes lg-shimmer {
+    0%, 100% { box-shadow: 0 0 14px rgba(224,165,38,0.6); }
+    50% { box-shadow: 0 0 26px rgba(224,165,38,0.95); }
+}
+
+.wolf-card.r-prisma {
+    border-color: transparent;
+    background: #f0f0f5;
+    animation: prisma-hue 4s linear infinite;
+}
+@keyframes prisma-hue { to { filter: hue-rotate(360deg); } }
+.wolf-card.r-prisma::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    padding: 3px;
+    background: linear-gradient(120deg, #ff5959, #ffb347, #f9f871, #7afcff, #c77dff, #ff5959);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: prisma-hue 4s linear infinite;
+}
+
+.wolf-card.r-mitico {
+    border-color: #d6336c;
+    background: #f7d6e6;
+    box-shadow: 0 0 18px rgba(214,51,108,0.7);
+    animation: mit-pulse 1.8s ease-in-out infinite;
+}
+@keyframes mit-pulse {
+    50% { box-shadow: 0 0 30px rgba(214,51,108,1); }
+}
+
+.wolf-card.r-celestial {
+    border-color: #bfe3ff;
+    background: #1b1b3a;
+    box-shadow: 0 0 22px rgba(140,200,255,0.8);
+}
+
+.wc-stars { display: none; position: absolute; inset: 0; }
+.wolf-card.r-celestial .wc-stars { display: block; }
+.wc-stars i {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 6px #bfe3ff;
+    animation: twinkle 1.6s ease-in-out infinite;
+}
+@keyframes twinkle { 50% { opacity: 0.2; } }
+
+/* Capas */
+.wc-holo {
+    display: none;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.7) 50%, transparent 70%);
+    background-size: 250% 250%;
+    animation: holo-sweep 2.2s linear infinite;
+}
+.wolf-card.is-holo .wc-holo { display: block; }
+@keyframes holo-sweep {
+    0% { background-position: 200% 0; }
+    100% { background-position: -50% 0; }
+}
+
+.wc-sign { display: none; position: absolute; bottom: 22px; right: 8px; }
+.wolf-card.is-signed .wc-sign { display: block; }
+.wc-sign svg { position: static; width: 34px; height: 18px; }
+
+/* ============================================
+   ESCENAS DE TOMMY
+   ============================================ */
+.tommy-scene {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 9px;
+}
+
+.scene-pradera {
+    background: linear-gradient(to bottom, #87CEEB 0%, #87CEEB 70%, #90EE90 70%, #90EE90 100%);
+}
+
+.scene-aurora {
+    background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+}
+
+.aurora-lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(45deg, rgba(0,255,128,0.3), rgba(128,0,255,0.3));
+    filter: blur(10px);
+    animation: aurora-pulse 4s infinite alternate;
+}
+@keyframes aurora-pulse {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.scene-race {
+    background: linear-gradient(to bottom, #87CEEB 0%, #87CEEB 70%, #8B4513 70%, #8B4513 100%);
+}
+
+.finish-line {
+    position: absolute;
+    bottom: 30%;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: repeating-linear-gradient(45deg, #fff, #fff 10px, #000 10px, #000 20px);
+}
+
+.tommy-winner {
+    position: absolute;
+    bottom: 32%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 40px;
+    z-index: 2;
+}
+
+.rubio-shocked {
+    position: absolute;
+    bottom: 10%;
+    right: 10%;
+    font-size: 50px;
+    z-index: 3;
+    filter: drop-shadow(0 0 5px rgba(0,0,0,0.5));
+}
+
+.paw-seal {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    width: 35px;
+    height: 35px;
+    opacity: 0.85;
+    filter: drop-shadow(0 0 4px rgba(255,255,255,0.6));
+    animation: paw-shine 3s infinite alternate;
+    z-index: 10;
+}
+@keyframes paw-shine {
+    0% { filter: drop-shadow(0 0 2px #aaa); }
+    100% { filter: drop-shadow(0 0 8px #fff); }
+}
+
+/* ============================================
+   BOTONES DE ACCIÓN (para modales de paquetes)
+   ============================================ */
+.action-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.action-btn.open-btn {
+    background: var(--color-bg);
+    color: white;
+}
+
+.action-btn.open-btn:hover {
+    background: #2fae5b;
+}
+
+.action-btn.stock-btn {
+    background: var(--color-blue);
+    color: white;
+}
+
+.action-btn.stock-btn:hover {
+    background: #3377dd;
+}
+
+.action-btn.remove-btn {
+    background: var(--color-red);
+    color: white;
+}
+
+.action-btn.remove-btn:hover {
+    background: #dd3333;
 }
