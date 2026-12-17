@@ -32,9 +32,15 @@
                 <span id="hud-money">0</span>
             </div>
             <div class="hud-item">
+                <span class="hud-label">📦</span>
+                <span id="hud-stock">0</span>
+            </div>
+            <div class="hud-item">
                 <span class="hud-label">📅</span>
                 <span id="hud-day">Día 1</span>
             </div>
+            <button id="stock-btn" class="hud-btn" onclick="openStockManager()">📦 Stock</button>
+            <button id="lab-btn" class="hud-btn" onclick="openRarityLab()">🔬 Rarezas</button>
         </div>
 
         <!-- Escenario de la tienda -->
@@ -125,6 +131,20 @@
             <div id="tab-stats" class="tab-content hidden">
                 <div id="stats-panel"></div>
             </div>
+        </div>
+    </div>
+
+    <!-- Modal del Laboratorio de Rarezas -->
+    <div id="rarity-lab" class="modal-overlay hidden">
+        <div class="modal-box wide">
+            <div class="modal-header">
+                <h3>🐺 Lobito Gris — todas sus rarezas</h3>
+                <button class="close-btn" onclick="closeRarityLab()">✕</button>
+            </div>
+            <p class="lab-note">Las capas <b>Holo</b> y <b>Firmada</b> se apilan sobre cualquier rareza.</p>
+            <div id="rarity-grid" class="rarity-grid"></div>
+            <h4 class="lab-sub">Apilando modificadores (Celestial + Holo + Firmada)</h4>
+            <div id="rarity-stack" class="rarity-grid"></div>
         </div>
     </div>
 
