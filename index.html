@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐺 Tienda de Wolfies</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Modal de configuración inicial -->
+    <div id="name-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2>🐺 Tienda de Wolfies</h2>
+            <p>¿Cómo se llama el/la encargado/a?</p>
+            <input type="text" id="player-name-input" placeholder="Tu nombre..." maxlength="20">
+            <button onclick="startGame()">¡Abrir tienda!</button>
+        </div>
+    </div>
+
+    <!-- Contenedor principal del juego -->
+    <div id="game-container">
+        
+        <!-- HUD superior -->
+        <div id="hud">
+            <div class="hud-item">
+                <span class="hud-label">👤</span>
+                <span id="hud-player-name">-</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">💰</span>
+                <span id="hud-money">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">📅</span>
+                <span id="hud-day">Día 1</span>
+            </div>
+        </div>
+
+        <!-- Escenario de la tienda -->
+        <div id="shop-scene">
+            
+            <!-- Pared del fondo -->
+            <div id="back-wall">
+                <div class="wall-decoration">🐾 BIENVENIDO 🐾</div>
+            </div>
+
+            <!-- Estanterías (se generan dinámicamente) -->
+            <div id="shelves-container"></div>
+
+            <!-- Computador de la tienda -->
+            <div id="computer" class="interactable" data-action="computer">
+                <div class="computer-monitor">💻</div>
+                <div class="computer-base"></div>
+                <div class="interact-hint">E</div>
+            </div>
+
+            <!-- Salida a la calle -->
+            <div id="door">
+                <div class="door-frame">
+                    <div class="door-handle"></div>
+                </div>
+                <div class="door-sign">SALIDA</div>
+            </div>
+
+            <!-- Jugador -->
+            <div id="player">
+                <div class="player-body"></div>
+                <div class="player-name-tag" id="player-tag">-</div>
+            </div>
+
+        </div>
+
+        <!-- Mensaje de interacción -->
+        <div id="interaction-msg" class="hidden">
+            Presiona <b>E</b> para <span id="interaction-action">gestionar</span>
+        </div>
+
+    </div>
+
+    <!-- Modal de gestión de estantería -->
+    <div id="shelf-modal" class="modal-overlay hidden">
+        <div class="modal-box wide">
+            <div class="modal-header">
+                <h3 id="shelf-modal-title">Estante</h3>
+                <button class="close-btn" onclick="closeShelfModal()">✕</button>
+            </div>
+            
+            <div class="shelf-manager">
+                <div class="manager-section">
+                    <h4>📦 Inventario disponible</h4>
+                    <div id="inventory-list" class="inventory-grid"></div>
+                </div>
+                
+                <div class="manager-section">
+                    <h4>🗄️ Casillas del estante (máx 3 por slot)</h4>
+                    <div id="shelf-slots" class="slots-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal del computador -->
+    <div id="computer-modal" class="modal-overlay hidden">
+        <div class="modal-box wide">
+            <div class="modal-header">
+                <h3>💻 Sistema de la Tienda</h3>
+                <button class="close-btn" onclick="closeComputerModal()">✕</button>
+            </div>
+            
+            <div class="computer-tabs">
+                <button class="tab-btn active" data-tab="stock">📦 Comprar Stock</button>
+                <button class="tab-btn" data-tab="furniture">🗄️ Comprar Muebles</button>
+                <button class="tab-btn" data-tab="stats">📊 Estadísticas</button>
+            </div>
+
+            <div id="tab-stock" class="tab-content active">
+                <div id="stock-shop" class="shop-grid"></div>
+            </div>
+
+            <div id="tab-furniture" class="tab-content hidden">
+                <div id="furniture-shop" class="shop-grid"></div>
+            </div>
+
+            <div id="tab-stats" class="tab-content hidden">
+                <div id="stats-panel"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
